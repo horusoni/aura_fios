@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Painel | Aura Fios</title>
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='none' stroke='%23465667' stroke-width='4'/%3E%3Ctext x='50' y='64' font-size='46' text-anchor='middle' fill='%23465667' font-family='Georgia,serif'%3EA%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Montserrat:wght@400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script type="module" src="/admin/js/main.js"></script>
+</head>
+
+<body>
+  <!-- Carregamento inicial (verificação de sessão) -->
+  <div class="tela-carregando" id="telaCarregando" role="status">
+    <span class="marca">AURA FIOS</span>
+    <span class="spinner" aria-hidden="true"></span>
+    <span class="sr-only">Carregando painel…</span>
+  </div>
+
+  <!-- ================= LOGIN ================= -->
+  <main class="login" id="telaLogin" hidden>
+    <form class="login-cartao" id="formLogin" novalidate>
+      <div class="login-topo">
+        <span class="marca marca-grande">AURA FIOS</span>
+        <p>Painel administrativo</p>
+      </div>
+      <div class="aviso aviso-info" id="loginAviso" role="status" hidden></div>
+      <div class="aviso aviso-erro" id="loginErro" role="alert" hidden></div>
+      <label class="campo">
+        <span class="campo-rotulo">Usuário</span>
+        <input type="text" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required maxlength="100">
+      </label>
+      <label class="campo">
+        <span class="campo-rotulo">Senha</span>
+        <span class="campo-senha">
+          <input type="password" name="password" autocomplete="current-password" required maxlength="200">
+          <button type="button" class="botao-icone" data-alternar-senha aria-label="Mostrar senha"><i class="fa-regular fa-eye"></i></button>
+        </span>
+      </label>
+      <button type="submit" class="botao botao-primario botao-bloco" id="botaoEntrar">Entrar</button>
+      <a href="/" class="login-voltar"><i class="fa-solid fa-arrow-left"></i> Voltar ao site</a>
+    </form>
+  </main>
+
+  <!-- ================= PAINEL ================= -->
+  <div class="app" id="telaApp" hidden>
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-topo">
+        <span class="marca">AURA FIOS</span>
+        <span class="sidebar-selo">Painel</span>
+      </div>
+      <nav class="sidebar-nav" aria-label="Seções do painel">
+        <a href="#/painel" data-rota="painel"><i class="fa-solid fa-chart-simple"></i><span>Visão geral</span></a>
+        <a href="#/produtos" data-rota="produtos"><i class="fa-solid fa-shirt"></i><span>Produtos</span></a>
+        <a href="#/personalizacao" data-rota="personalizacao"><i class="fa-solid fa-palette"></i><span>Personalização do Site</span></a>
+        <a href="#/conta" data-rota="conta"><i class="fa-solid fa-user-shield"></i><span>Conta e segurança</span></a>
+      </nav>
+      <div class="sidebar-base">
+        <a href="/" target="_blank" rel="noopener" class="sidebar-link"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>Ver site</span></a>
+        <div class="sidebar-usuario">
+          <span class="avatar" id="avatarUsuario" aria-hidden="true">A</span>
+          <span class="sidebar-usuario-nome" id="nomeUsuario"></span>
+          <button type="button" class="botao-icone" id="botaoSair" aria-label="Sair" title="Sair"><i class="fa-solid fa-arrow-right-from-bracket"></i></button>
+        </div>
+      </div>
+    </aside>
+    <div class="sidebar-fundo" id="sidebarFundo"></div>
+
+    <div class="conteudo">
+      <header class="barra-mobile">
+        <button type="button" class="botao-icone" id="botaoMenu" aria-label="Abrir menu" aria-controls="sidebar" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+        <span class="marca">AURA FIOS</span>
+        <span class="barra-mobile-espaco"></span>
+      </header>
+      <main class="pagina" id="pagina" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Notificações -->
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <!-- Modal de confirmação (ações destrutivas) -->
+  <dialog class="modal modal-confirmar" id="modalConfirmar" aria-labelledby="confirmarTitulo">
+    <form method="dialog">
+      <div class="modal-corpo">
+        <span class="modal-icone" aria-hidden="true"><i class="fa-solid fa-triangle-exclamation"></i></span>
+        <div>
+          <h2 id="confirmarTitulo"></h2>
+          <p id="confirmarTexto"></p>
+        </div>
+      </div>
+      <div class="modal-rodape">
+        <button value="cancelar" class="botao botao-secundario">Cancelar</button>
+        <button value="confirmar" class="botao botao-perigo" id="confirmarBotao">Confirmar</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+
+</html>

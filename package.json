@@ -1,0 +1,21 @@
+{
+  "name": "aura-fios",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Site Aura Fios com painel administrativo (Vercel + MongoDB)",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node scripts/dev-server.js",
+    "seed": "node scripts/seed.js",
+    "admin:init": "node scripts/admin.js init",
+    "admin:reset": "node scripts/admin.js reset",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "jose": "^5.9.6",
+    "mongodb": "^6.12.0"
+  }
+}

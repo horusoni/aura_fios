@@ -50,15 +50,32 @@
     }
 
     :root {
-      /* Paleta assinatura Aura Fios */
-      --azul: #a2cfff;
-      --azul-prof: #465667;
-      --azul-suave: #8B9AAA;
+      /* Tokens de cor editáveis no painel (/admin → Personalização do Site).
+         Estes são os padrões; os valores salvos chegam por /api/public/theme.
+         Mantenha em sincronia com lib/theme.js. */
+      --cor-principal: #A2CFFF;
+      --cor-secundaria: #465667;
+      --cor-suave: #8B9AAA;
+      --cor-destaque: #A2CFFF;
+      --cor-fundo: #FFFFFF;
+      --cor-fundo-alt: #F5F4F1;
+      --cor-texto: #17191B;
+      --cor-texto-suave: #4B4F53;
+      --cor-rodape: #17191B;
+      --cor-botao: #A2CFFF;
+      --cor-botao-texto: #FFFFFF;
+      --cor-bege: #E5D7BD;
+      --cor-nude: #DFD2B8;
+
+      /* Paleta assinatura Aura Fios (apelidos usados pelo restante do CSS) */
+      --azul: var(--cor-principal);
+      --azul-prof: var(--cor-secundaria);
+      --azul-suave: var(--cor-suave);
       --branco: #FFFFFF;
-      --bege: #E5D7BD;
-      --nude: #DFD2B8;
-      --preto-suave: #17191B;
-      --cinza-claro: #F5F4F1;
+      --bege: var(--cor-bege);
+      --nude: var(--cor-nude);
+      --preto-suave: var(--cor-texto);
+      --cinza-claro: var(--cor-fundo-alt);
 
       --serif: 'Cormorant Garamond', 'Times New Roman', serif;
       --sans: 'Montserrat', -apple-system, sans-serif;
@@ -73,8 +90,8 @@
 
     body {
       font-family: var(--sans);
-      color: var(--preto-suave);
-      background: var(--branco);
+      color: var(--cor-texto);
+      background: var(--cor-fundo);
       overflow-x: hidden;
       width: 100%;
       line-height: 1.6;
@@ -126,7 +143,7 @@
       font-size: 0.72rem;
       letter-spacing: 0.28em;
       text-transform: uppercase;
-      color: var(--azul);
+      color: var(--cor-destaque);
       font-weight: 500;
     }
 
@@ -228,6 +245,7 @@
       position: fixed;
       padding: 18px 0;
       background: rgba(255, 255, 255, 0.82);
+      background: color-mix(in srgb, var(--cor-fundo) 82%, transparent);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       box-shadow: 0 8px 30px rgba(23, 25, 27, 0.05);
@@ -333,7 +351,7 @@
     .menu-mobile {
       position: fixed;
       inset: 0;
-      background: var(--branco);
+      background: var(--cor-fundo);
       z-index: 1100;
       display: flex;
       flex-direction: column;
@@ -514,6 +532,10 @@
       transition: color var(--transicao-suave), border-color var(--transicao-suave), letter-spacing var(--transicao-suave);
     }
 
+    .btn:hover::before {
+      transform: scaleX(1);
+    }
+
     .btn span {
       position: relative;
       z-index: 2;
@@ -544,26 +566,30 @@
     }
 
     .btn-escuro {
-      color: var(--azul);
+      color: var(--cor-botao);
     }
 
     .btn-escuro::before {
-      background: var(--azul);
+      background: var(--cor-botao);
     }
 
     .btn-escuro:hover {
-      color: var(--branco);
+      color: var(--cor-botao-texto);
       letter-spacing: 0.28em;
     }
 
     .btn-branco-solido {
-      color: var(--azul);
-      background: var(--branco);
-      border-color: var(--branco);
+      color: var(--cor-botao);
+      background: var(--cor-botao-texto);
+      border-color: var(--cor-botao-texto);
+    }
+
+    .btn-branco-solido::before {
+      background: var(--cor-botao);
     }
 
     .btn-branco-solido:hover {
-      color: var(--branco);
+      color: var(--cor-botao-texto);
       letter-spacing: 0.28em;
     }
 
@@ -637,7 +663,7 @@
     }
 
     .impacto-texto .destaque {
-      color: var(--azul);
+      color: var(--cor-destaque);
       font-style: italic;
     }
 
@@ -668,7 +694,7 @@
     .secao-texto {
       margin-top: 18px;
       font-size: 0.98rem;
-      color: #4b4f53;
+      color: var(--cor-texto-suave);
     }
 
     /* ============================================================
@@ -676,18 +702,20 @@
    ============================================================ */
     .colecao {
       padding: 150px 0;
-      background: var(--branco);
+      background: var(--cor-fundo);
     }
 
     .grid-colecao {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 30px;
+      row-gap: 70px;
     }
 
     @media (max-width: 1080px) {
       .grid-colecao {
         grid-template-columns: repeat(2, 1fr);
+        row-gap: 30px;
       }
     }
 
@@ -764,6 +792,7 @@
       margin-top: 6px;
       font-size: 0.84rem;
       color: #62666a;
+      color: color-mix(in srgb, var(--cor-texto-suave) 88%, var(--cor-fundo));
       line-height: 1.5;
     }
 
@@ -811,7 +840,7 @@
    ============================================================ */
     .galeria {
       padding: 60px 0 150px;
-      background: var(--branco);
+      background: var(--cor-fundo);
     }
 
     .grid-galeria {
@@ -933,9 +962,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1px solid var(--azul);
+      border: 1px solid var(--cor-destaque);
       border-radius: 50%;
-      color: var(--azul);
+      color: var(--cor-destaque);
       font-size: 1.15rem;
     }
 
@@ -950,6 +979,7 @@
     .destaque-texto {
       font-size: 0.9rem;
       color: #5c6064;
+      color: color-mix(in srgb, var(--cor-texto-suave) 92%, var(--cor-fundo));
       max-width: 260px;
       margin: 0 auto;
     }
@@ -959,7 +989,7 @@
    ============================================================ */
     .sobre {
       padding: 150px 0;
-      background: var(--branco);
+      background: var(--cor-fundo);
     }
 
     .sobre-grid {
@@ -978,7 +1008,7 @@
 
     .sobre-texto p {
       font-size: 1.02rem;
-      color: #4b4f53;
+      color: var(--cor-texto-suave);
       margin-top: 22px;
       max-width: 480px;
     }
@@ -1182,7 +1212,7 @@
    14. FOOTER
    ============================================================ */
     .footer {
-      background: var(--preto-suave);
+      background: var(--cor-rodape);
       color: var(--nude);
       padding: 80px 0 34px;
     }
@@ -1270,7 +1300,542 @@
       clip: rect(0, 0, 0, 0);
       white-space: nowrap;
     }
+
+    /* ============================================================
+   16. COLEÇÃO DINÂMICA (produtos carregados de /api/public/products)
+   ============================================================ */
+    .produto-card.carregando {
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .produto-card.carregando .produto-imagem,
+    .carregando-linha {
+      animation: pulsarCarregando 1.6s ease-in-out infinite;
+    }
+
+    .carregando-linha {
+      display: block;
+      height: 12px;
+      margin-top: 12px;
+      background: var(--cor-fundo-alt);
+    }
+
+    .carregando-linha.curta {
+      width: 40%;
+    }
+
+    @keyframes pulsarCarregando {
+      50% {
+        opacity: 0.55;
+      }
+    }
+
+    .colecao-estado {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 30px 0;
+    }
+
+    .colecao-estado p {
+      font-family: var(--serif);
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--cor-texto-suave);
+    }
+
+    .colecao-estado .btn {
+      margin-top: 28px;
+    }
+
+    /* Botão "Adicionar ao carrinho" no card (mesmo visual do antigo "Ver Detalhes") */
+    .produto-adicionar {
+      font-family: var(--sans);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .produto-adicionar.adicionado {
+      color: var(--cor-secundaria);
+    }
+
+    .produto-adicionar.adicionado::after {
+      transform: scaleX(1);
+      background: var(--cor-secundaria);
+    }
+
+    /* ============================================================
+   17. CARRINHO
+   ============================================================ */
+    .header-acoes {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 34px;
+    }
+
+    .carrinho-abrir {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 0;
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--preto-suave);
+      transition: color var(--transicao-suave);
+    }
+
+    .header:not(.fixo) .carrinho-abrir {
+      color: var(--branco);
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.18);
+    }
+
+    .carrinho-abrir i {
+      font-size: 0.98rem;
+    }
+
+    .carrinho-contador {
+      min-width: 18px;
+      height: 18px;
+      margin-left: -2px;
+      padding: 0 5px;
+      border-radius: 9px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: var(--cor-botao);
+      color: var(--cor-botao-texto);
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0;
+      text-shadow: none;
+    }
+
+    .carrinho-contador.visivel {
+      display: flex;
+    }
+
+    .carrinho-contador.pulsar {
+      animation: pulsarContador 480ms cubic-bezier(.16, .84, .44, 1);
+    }
+
+    @keyframes pulsarContador {
+      40% {
+        transform: scale(1.35);
+      }
+    }
+
+    .carrinho-fundo {
+      position: fixed;
+      inset: 0;
+      z-index: 1290;
+      background: rgba(23, 25, 27, 0.38);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 500ms;
+    }
+
+    .carrinho-fundo.aberto {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .carrinho {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1300;
+      width: min(440px, 100%);
+      display: flex;
+      flex-direction: column;
+      background: var(--cor-fundo);
+      color: var(--cor-texto);
+      box-shadow: -24px 0 60px rgba(23, 25, 27, 0.12);
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: transform 560ms cubic-bezier(.16, .84, .44, 1), visibility 0s linear 560ms;
+    }
+
+    .carrinho.aberto {
+      transform: none;
+      visibility: visible;
+      transition: transform 560ms cubic-bezier(.16, .84, .44, 1), visibility 0s;
+    }
+
+    .carrinho-topo {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 34px 34px 22px;
+      border-bottom: 1px solid color-mix(in srgb, var(--cor-texto) 10%, transparent);
+    }
+
+    .carrinho-titulo {
+      margin-top: 8px;
+      font-size: 2.1rem;
+    }
+
+    .carrinho-fechar {
+      width: 38px;
+      height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: var(--cor-texto);
+      font-size: 1.05rem;
+      transition: background var(--transicao-rapida);
+    }
+
+    .carrinho-fechar:hover {
+      background: var(--cor-fundo-alt);
+    }
+
+    .carrinho-aviso {
+      margin: 16px 34px 0;
+      padding: 12px 14px;
+      font-size: 0.8rem;
+      background: var(--cor-fundo-alt);
+      color: var(--cor-secundaria);
+    }
+
+    .carrinho-vazio {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 40px 34px;
+    }
+
+    .carrinho-vazio-texto {
+      font-size: 1.6rem;
+      font-style: italic;
+    }
+
+    .carrinho-vazio-sub {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--cor-texto-suave);
+    }
+
+    .carrinho-vazio .btn {
+      margin-top: 34px;
+    }
+
+    .carrinho-itens {
+      flex: 1;
+      overflow-y: auto;
+      padding: 0 34px;
+      overscroll-behavior: contain;
+    }
+
+    .carrinho-item {
+      display: grid;
+      grid-template-columns: 82px 1fr;
+      gap: 18px;
+      padding: 22px 0;
+      border-bottom: 1px solid color-mix(in srgb, var(--cor-texto) 8%, transparent);
+    }
+
+    .carrinho-item:last-child {
+      border-bottom: 0;
+    }
+
+    .carrinho-item-imagem {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+      background: linear-gradient(160deg, var(--nude) 0%, var(--bege) 100%);
+    }
+
+    .carrinho-item-imagem img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .carrinho-item-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .carrinho-item-linha {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .carrinho-item-nome {
+      font-size: 1.3rem;
+    }
+
+    .carrinho-item-subtotal {
+      font-size: 0.85rem;
+      color: var(--cor-secundaria);
+      white-space: nowrap;
+    }
+
+    .carrinho-item-unitario {
+      margin-top: 2px;
+      font-size: 0.76rem;
+      color: var(--cor-texto-suave);
+    }
+
+    .carrinho-item-acoes {
+      margin-top: auto;
+      padding-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .quantidade {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid color-mix(in srgb, var(--cor-texto) 18%, transparent);
+    }
+
+    .quantidade button {
+      width: 32px;
+      height: 32px;
+      font-size: 0.7rem;
+      color: var(--cor-texto);
+      transition: background var(--transicao-rapida);
+    }
+
+    .quantidade button:hover:not(:disabled) {
+      background: var(--cor-fundo-alt);
+    }
+
+    .quantidade button:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+
+    .quantidade output {
+      min-width: 28px;
+      text-align: center;
+      font-size: 0.85rem;
+    }
+
+    .carrinho-remover {
+      font-size: 0.64rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cor-texto-suave);
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: color var(--transicao-rapida), border-color var(--transicao-rapida);
+    }
+
+    .carrinho-remover:hover {
+      color: var(--cor-texto);
+      border-color: currentColor;
+    }
+
+    .carrinho-rodape {
+      padding: 24px 34px 28px;
+      background: var(--cor-fundo-alt);
+    }
+
+    .carrinho-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 18px;
+    }
+
+    .carrinho-total span {
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--cor-secundaria);
+    }
+
+    .carrinho-total strong {
+      font-size: 1.9rem;
+      font-weight: 400;
+    }
+
+    .carrinho-campo {
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .carrinho-campo span {
+      display: block;
+      font-size: 0.64rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cor-texto-suave);
+      margin-bottom: 4px;
+    }
+
+    .carrinho-campo em {
+      font-style: normal;
+      letter-spacing: 0.04em;
+      text-transform: none;
+      opacity: 0.75;
+    }
+
+    .carrinho-campo input,
+    .carrinho-campo textarea {
+      width: 100%;
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      color: var(--cor-texto);
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid color-mix(in srgb, var(--cor-texto) 22%, transparent);
+      padding: 6px 0;
+      resize: none;
+      border-radius: 0;
+      transition: border-color var(--transicao-rapida);
+    }
+
+    .carrinho-campo input:focus,
+    .carrinho-campo textarea:focus {
+      outline: none;
+      border-color: var(--cor-secundaria);
+    }
+
+    /* Botão de ação principal: tom profundo da marca para manter o texto legível */
+    .btn-solido {
+      color: var(--cor-botao-texto);
+      background: var(--cor-secundaria);
+      border-color: var(--cor-secundaria);
+    }
+
+    .btn-solido::before {
+      background: var(--cor-texto);
+    }
+
+    .btn-solido:hover {
+      border-color: var(--cor-texto);
+      letter-spacing: 0.26em;
+    }
+
+    .carrinho-enviar {
+      display: block;
+      width: 100%;
+      margin-top: 8px;
+      text-align: center;
+    }
+
+    .carrinho-enviar i {
+      font-size: 1rem;
+      margin-right: 8px;
+      vertical-align: -1px;
+    }
+
+    .carrinho-nota {
+      margin-top: 12px;
+      font-size: 0.72rem;
+      line-height: 1.5;
+      color: var(--cor-texto-suave);
+      text-align: center;
+    }
+
+    .carrinho-enviado {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid color-mix(in srgb, var(--cor-texto) 10%, transparent);
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--cor-secundaria);
+    }
+
+    .carrinho-enviado a {
+      text-decoration: underline;
+    }
+
+    .carrinho-limpar {
+      margin-top: 10px;
+      font-size: 0.64rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--cor-texto-suave);
+      border-bottom: 1px solid currentColor;
+      padding-bottom: 2px;
+    }
+
+    .carrinho[data-vazio="true"] .carrinho-itens,
+    .carrinho[data-vazio="true"] .carrinho-rodape {
+      display: none;
+    }
+
+    .carrinho[data-vazio="false"] .carrinho-vazio {
+      display: none;
+    }
+
+    @media (max-width: 860px) {
+      .header-linha {
+        grid-template-columns: 1fr auto;
+      }
+
+      .header-acoes {
+        gap: 14px;
+      }
+
+      .carrinho-abrir-texto {
+        display: none;
+      }
+
+      .carrinho-abrir {
+        padding: 8px;
+      }
+
+      .carrinho-contador {
+        position: absolute;
+        top: 0;
+        left: 19px;
+        margin-left: 0;
+        min-width: 17px;
+        height: 17px;
+        padding: 0 4px;
+      }
+    }
+
+    @media (max-width: 480px) {
+
+      .carrinho-topo,
+      .carrinho-rodape {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+
+      .carrinho-itens {
+        padding: 0 22px;
+      }
+
+      .carrinho-aviso {
+        margin: 14px 22px 0;
+      }
+
+      .carrinho-item {
+        grid-template-columns: 70px 1fr;
+        gap: 14px;
+      }
+
+      .carrinho-titulo {
+        font-size: 1.8rem;
+      }
+    }
   </style>
+
+  <!-- Cores salvas no painel administrativo (sobrescreve os padrões do :root acima) -->
+  <link rel="stylesheet" href="/api/public/theme">
 </head>
 
 <body>
@@ -1293,18 +1858,78 @@
 
       <a href="#inicio" class="logo">AURA FIOS</a>
 
-      <nav class="header-nav direita" aria-label="Redes e contato">
-        <a href="https://www.instagram.com/aurafios.br/" target="_blank" rel="noopener"
-          class="header-link">Instagram</a>
-        <a href="#contato" class="header-link">Contato</a>
-      </nav>
+      <div class="header-acoes">
+        <nav class="header-nav direita" aria-label="Redes e contato">
+          <a href="https://www.instagram.com/aurafios.br/" target="_blank" rel="noopener"
+            class="header-link">Instagram</a>
+          <a href="#contato" class="header-link">Contato</a>
+        </nav>
 
-      <button class="header-hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false"
-        aria-controls="menuMobile">
-        <span></span><span></span><span></span>
-      </button>
+        <button type="button" class="carrinho-abrir" id="carrinhoAbrir" aria-controls="carrinho"
+          aria-expanded="false" aria-label="Abrir carrinho (vazio)">
+          <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+          <span class="carrinho-abrir-texto">Carrinho</span>
+          <span class="carrinho-contador" id="carrinhoContador" aria-hidden="true">0</span>
+        </button>
+
+        <button class="header-hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false"
+          aria-controls="menuMobile">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
+
+  <!-- ============================================================
+     CARRINHO (painel lateral) — pedido enviado pelo WhatsApp
+     ============================================================ -->
+  <div class="carrinho-fundo" id="carrinhoFundo" aria-hidden="true"></div>
+  <aside class="carrinho" id="carrinho" role="dialog" aria-modal="true" aria-labelledby="carrinhoTitulo"
+    aria-hidden="true">
+    <div class="carrinho-topo">
+      <div>
+        <span class="eyebrow">Aura Fios</span>
+        <h2 class="carrinho-titulo titulo-serif" id="carrinhoTitulo">Seu carrinho</h2>
+      </div>
+      <button type="button" class="carrinho-fechar" id="carrinhoFechar" aria-label="Fechar carrinho">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <p class="carrinho-aviso" id="carrinhoAviso" role="status" hidden></p>
+
+    <div class="carrinho-vazio" id="carrinhoVazio">
+      <span class="destaque-icone" aria-hidden="true"><i class="fa-solid fa-bag-shopping"></i></span>
+      <p class="carrinho-vazio-texto titulo-serif">Seu carrinho está vazio.</p>
+      <p class="carrinho-vazio-sub">Escolha suas peças favoritas na coleção.</p>
+      <a href="#colecao" class="btn btn-escuro" id="carrinhoExplorar"><span>Explorar coleção</span></a>
+    </div>
+
+    <ul class="carrinho-itens" id="carrinhoItens" aria-label="Peças no carrinho"></ul>
+
+    <form class="carrinho-rodape" id="carrinhoForm" novalidate>
+      <div class="carrinho-total">
+        <span>Total</span>
+        <strong class="titulo-serif" id="carrinhoTotal">R$ 0,00</strong>
+      </div>
+      <label class="carrinho-campo">
+        <span>Seu nome <em>(opcional)</em></span>
+        <input type="text" name="nome" maxlength="60" autocomplete="name">
+      </label>
+      <label class="carrinho-campo">
+        <span>Observações <em>(tamanho, cor, entrega…)</em></span>
+        <textarea name="observacoes" rows="2" maxlength="400"></textarea>
+      </label>
+      <button type="submit" class="btn btn-solido carrinho-enviar">
+        <span><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Enviar pedido pelo WhatsApp</span>
+      </button>
+      <p class="carrinho-nota">Você será direcionada ao WhatsApp da Aura Fios para confirmar tamanho, entrega e pagamento.</p>
+      <div class="carrinho-enviado" id="carrinhoEnviado" hidden>
+        <p>Abrimos o WhatsApp com o seu pedido. Não abriu? <a href="#" id="carrinhoReabrir" target="_blank" rel="noopener">Toque aqui</a>.</p>
+        <button type="button" class="carrinho-limpar" id="carrinhoLimpar">Esvaziar carrinho</button>
+      </div>
+    </form>
+  </aside>
 
   <!-- Menu mobile -->
   <nav class="menu-mobile" id="menuMobile" aria-label="Menu mobile">
@@ -1362,155 +1987,36 @@
           <p class="secao-texto reveal reveal-atraso-2">Peças únicas, feitas à mão para acompanhar a sua essência.</p>
         </div>
 
-        <div class="grid-colecao">
-
-          <article class="produto-card reveal">
-            <div class="produto-imagem">
-              <div class="produto-imagem-placeholder">Rebecca</div>
-              <img src="imagens/top/1.jpeg" alt="Top Aurora em crochê artesanal" loading="lazy"
-                onerror="this.style.display='none'">
-            </div>
+        <!-- Produtos carregados do MongoDB via /api/public/products (gerenciados em /admin) -->
+        <div class="grid-colecao" id="gridColecao" aria-live="polite" aria-busy="true">
+          <article class="produto-card carregando" aria-hidden="true">
+            <div class="produto-imagem"></div>
             <div class="produto-info">
-              <h3 class="produto-nome titulo-serif">Rebecca</h3>
-              <p class="produto-desc">Cropped de crochê preta com trama vazada, amarração no pescoço e delicada flor em
-                tom off-white. Uma peça moderna e romântica, feita à mão.</p>
-              <div class="produto-rodape">
-                <span class="produto-preco">R$ 89,99</span>
-                <a href="https://wa.me/+5561999387837?text=Olá!  Vim pelo site e gostaria de saber mais sobre as peças disponíveis e fazer uma encomenda. "
-                  target="_blank" class="produto-link">Ver Detalhes</a>
-              </div>
+              <span class="carregando-linha"></span>
+              <span class="carregando-linha curta"></span>
             </div>
           </article>
-
-          <article class="produto-card reveal reveal-atraso-1">
-            <div class="produto-imagem">
-              <div class="produto-imagem-placeholder">Jess</div>
-              <img src="imagens/top/2.jpeg" this.style.display='none'>
-            </div>
+          <article class="produto-card carregando" aria-hidden="true">
+            <div class="produto-imagem"></div>
             <div class="produto-info">
-              <h3 class="produto-nome titulo-serif">Jess</h3>
-              <p class="produto-desc">Blusa de crochê dourada com franjas longas e detalhes de miçangas, trazendo um
-                toque elegante e sofisticado.</p>
-              <div class="produto-rodape">
-                <span class="produto-preco">R$ 89,99</span>
-                <a href="https://wa.me/+5561999387837?text=Olá!  Vim pelo site e gostaria de saber mais sobre as peças disponíveis e fazer uma encomenda. "
-                  target="_blank" class="produto-link">Ver Detalhes</a>
-              </div>
+              <span class="carregando-linha"></span>
+              <span class="carregando-linha curta"></span>
             </div>
           </article>
-
-          <article class="produto-card reveal reveal-atraso-2">
-            <div class="produto-imagem">
-              <div class="produto-imagem-placeholder">Conjunto Luna</div>
-              <img src="imagens/top/3.jpeg" alt="Conjunto Luna em crochê artesanal" loading="lazy"
-                onerror="this.style.display='none'">
-            </div>
+          <article class="produto-card carregando" aria-hidden="true">
+            <div class="produto-imagem"></div>
             <div class="produto-info">
-              <h3 class="produto-nome titulo-serif"> Luna</h3>
-              <p class="produto-desc">Duas peças complementares com pontos trabalhados à mão, uma a uma.</p>
-              <div class="produto-rodape">
-                <span class="produto-preco">R$ 89,99</span>
-                <a href="https://wa.me/+5561999387837?text=Olá!  Vim pelo site e gostaria de saber mais sobre as peças disponíveis e fazer uma encomenda. "
-                  target="_blank" class="produto-link">Ver Detalhes</a>
-              </div>
+              <span class="carregando-linha"></span>
+              <span class="carregando-linha curta"></span>
             </div>
           </article>
-
-          <article class="produto-card reveal reveal-atraso-3">
-            <div class="produto-imagem">
-              <div class="produto-imagem-placeholder"> Serena</div>
-              <img src="imagens/top/braz.jpeg" alt="Saia Serena em crochê artesanal" loading="lazy"
-                onerror="this.style.display='none'">
-            </div>
+          <article class="produto-card carregando" aria-hidden="true">
+            <div class="produto-imagem"></div>
             <div class="produto-info">
-              <h3 class="produto-nome titulo-serif"> Serena</h3>
-              <p class="produto-desc">Modelagem envolvente com acabamento premium em cada ponto.</p>
-              <div class="produto-rodape">
-                <span class="produto-preco">R$ 89,99</span>
-                <a href="https://wa.me/+5561999387837?text=Olá!  Vim pelo site e gostaria de saber mais sobre as peças disponíveis e fazer uma encomenda. "
-                  target="_blank" class="produto-link">Ver Detalhes</a>
-              </div>
+              <span class="carregando-linha"></span>
+              <span class="carregando-linha curta"></span>
             </div>
           </article>
-
-        </div>
-      </div>
-
-
-      <div class="container">
-        <div class="secao-cabecalho">
-          
-        </div>
-
-        <div class="grid-colecao">
-
-          <article class="produto-card reveal">
-            <div class="produto-imagem">
-              <div class="produto-imagem-placeholder">Cereja</div>
-              <img src="imagens/part2/img/red.jpeg" alt="Top Aurora em crochê artesanal" loading="lazy"
-                onerror="this.style.display='none'">
-            </div>
-            <div class="produto-info">
-              <h3 class="produto-nome titulo-serif">Cereja</h3>
-              <p class="produto-desc">Peça feita à mão em crochê, com combinação delicada de vermelho e branco. Possui modelagem soltinha, amrração na cintura e acabamento artesanal, trazendo charme e personalidade ao look.</p>
-              <div class="produto-rodape">
-                <span class="produto-preco">R$ 89,99</span>
-                <a href="https://wa.me/+5561999387837?text=Olá!  Vim pelo site e gostaria de saber mais sobre as peças disponíveis e fazer uma encomenda. "
-                  target="_blank" class="produto-link">Ver Detalhes</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="produto-card reveal reveal-atraso-1">
-            <div class="produto-imagem">
-              <div class="produto-imagem-placeholder">Sereia</div>
-              <img src="imagens/part2/img/saia.jpeg" this.style.display='none'>
-            </div>
-            <div class="produto-info">
-              <h3 class="produto-nome titulo-serif">Sereia</h3>
-              <p class="produto-desc">Saia feita à mão em crochê, com trama delicada e modelagem leve que valoriza a silhueta. Uma peça charmosa e versátil, perfeita para compor looks de verão com um toque artesanal e exclusivo.</p>
-              <div class="produto-rodape">
-                <span class="produto-preco">R$ 94,99</span>
-                <a href="https://wa.me/+5561999387837?text=Olá!  Vim pelo site e gostaria de saber mais sobre as peças disponíveis e fazer uma encomenda. "
-                  target="_blank" class="produto-link">Ver Detalhes</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="produto-card reveal reveal-atraso-2">
-            <div class="produto-imagem">
-              <div class="produto-imagem-placeholder">Sol</div>
-              <img src="imagens/part2/img/saia_amarel.jpeg" alt="Conjunto Luna em crochê artesanal" loading="lazy"
-                onerror="this.style.display='none'">
-            </div>
-            <div class="produto-info">
-              <h3 class="produto-nome titulo-serif"> Sol</h3>
-              <p class="produto-desc">Saia de crochê feita à mão, com detalhes delicados e uma modelagem leve e confortável. Uma peça cheia de charme, perfeita para dias ensolarados e para deixar o look ainda mais especial.</p>
-              <div class="produto-rodape">
-                <span class="produto-preco">R$ 94,99</span>
-                <a href="https://wa.me/+5561999387837?text=Olá!  Vim pelo site e gostaria de saber mais sobre as peças disponíveis e fazer uma encomenda. "
-                  target="_blank" class="produto-link">Ver Detalhes</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="produto-card reveal reveal-atraso-3">
-            <div class="produto-imagem">
-              <div class="produto-imagem-placeholder"> Lótus</div>
-              <img src="imagens/part2/img/bolsa.jpeg" alt="Saia Serena em crochê artesanal" loading="lazy"
-                onerror="this.style.display='none'">
-            </div>
-            <div class="produto-info">
-              <h3 class="produto-nome titulo-serif"> Lótus</h3>
-              <p class="produto-desc">Bolsa de crochê feita à mão, com trama delicada e acabamento artesanal. Leve, charmosa e versátil, perfeita para complementar diferentes looks com um toque único e sofisticado.</p>
-              <div class="produto-rodape">
-                <span class="produto-preco">R$ 74,99</span>
-                <a href="https://wa.me/+5561999387837?text=Olá!  Vim pelo site e gostaria de saber mais sobre as peças disponíveis e fazer uma encomenda. "
-                  target="_blank" class="produto-link">Ver Detalhes</a>
-              </div>
-            </div>
-          </article>
-
         </div>
       </div>
     </section>
@@ -1525,6 +2031,7 @@
       <div class="container">
         <div class="grid-galeria">
 
+          <!--
           <div class="galeria-item reveal">
             <span class="galeria-item-rotulo">Image 01</span>
             <div class="galeria-item-overlay"></div>
@@ -1594,6 +2101,7 @@
             <img src="imagens/top/10.jpeg" alt="Aura Fios - Crochê, imagem editorial 04" loading="lazy"
               onload="this.classList.add('carregada')" onerror="this.style.display='none'">
           </div>
+          -->
 
         </div>
       </div>
@@ -1602,6 +2110,7 @@
     <!-- ============================================================
        FEITO À MÃO
        ============================================================ -->
+       
     <section class="feito-mao">
       <div class="container">
         <div class="feito-mao-topo">
@@ -1761,9 +2270,9 @@
       });
 
       /* ---------- Reveal on scroll ---------- */
-      var elementosReveal = document.querySelectorAll('.reveal');
+      var observador = null;
       if ('IntersectionObserver' in window) {
-        var observador = new IntersectionObserver(function (entradas) {
+        observador = new IntersectionObserver(function (entradas) {
           entradas.forEach(function (entrada) {
             if (entrada.isIntersecting) {
               entrada.target.classList.add('ativo');
@@ -1771,10 +2280,15 @@
             }
           });
         }, { threshold: 0.16, rootMargin: '0px 0px -60px 0px' });
-        elementosReveal.forEach(function (el) { observador.observe(el); });
-      } else {
-        elementosReveal.forEach(function (el) { el.classList.add('ativo'); });
       }
+      // Também usado pelos cards de produto criados dinamicamente.
+      function observarReveal(elementos) {
+        elementos.forEach(function (el) {
+          if (observador) observador.observe(el);
+          else el.classList.add('ativo');
+        });
+      }
+      observarReveal(document.querySelectorAll('.reveal'));
 
       /* ---------- Cursor personalizado (apenas desktop com hover) ---------- */
       var suportaHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -1795,12 +2309,370 @@
           requestAnimationFrame(animar);
         })();
 
-        var alvosHover = document.querySelectorAll('a, button, .produto-card, .galeria-item, .instagram-item');
-        alvosHover.forEach(function (el) {
-          el.addEventListener('mouseenter', function () { cursor.classList.add('hover'); });
-          el.addEventListener('mouseleave', function () { cursor.classList.remove('hover'); });
+        // Delegação de eventos: funciona também para elementos adicionados depois (produtos).
+        var seletorHover = 'a, button, .produto-card:not(.carregando), .galeria-item, .instagram-item';
+        document.addEventListener('mouseover', function (e) {
+          if (e.target.closest && e.target.closest(seletorHover)) cursor.classList.add('hover');
+        });
+        document.addEventListener('mouseout', function (e) {
+          var de = e.target.closest && e.target.closest(seletorHover);
+          var para = e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(seletorHover);
+          if (de && !para) cursor.classList.remove('hover');
         });
       }
+
+      /* ---------- Coleção: produtos, preços e imagens vindos do painel ---------- */
+      var grid = document.getElementById('gridColecao');
+      var formatoBRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
+
+      function criar(tag, classe, texto) {
+        var el = document.createElement(tag);
+        if (classe) el.className = classe;
+        if (texto !== undefined) el.textContent = texto;
+        return el;
+      }
+
+      function criarCard(produto, indice) {
+        var atraso = indice % 4;
+        var card = criar('article', 'produto-card reveal' + (atraso ? ' reveal-atraso-' + atraso : ''));
+
+        var imagem = criar('div', 'produto-imagem');
+        imagem.appendChild(criar('div', 'produto-imagem-placeholder', produto.name));
+        if (produto.image) {
+          var img = document.createElement('img');
+          img.src = produto.image;
+          img.alt = produto.name + ' — peça de crochê artesanal Aura Fios';
+          img.loading = 'lazy';
+          img.decoding = 'async';
+          img.addEventListener('error', function () { img.style.display = 'none'; });
+          imagem.appendChild(img);
+        }
+
+        var info = criar('div', 'produto-info');
+        info.appendChild(criar('h3', 'produto-nome titulo-serif', produto.name));
+        if (produto.description) info.appendChild(criar('p', 'produto-desc', produto.description));
+
+        var rodape = criar('div', 'produto-rodape');
+        rodape.appendChild(criar('span', 'produto-preco', formatoBRL.format(produto.price / 100)));
+        var adicionar = criar('button', 'produto-link produto-adicionar', 'Adicionar ao carrinho');
+        adicionar.type = 'button';
+        adicionar.setAttribute('aria-label', 'Adicionar ' + produto.name + ' ao carrinho');
+        var timerAdicionado;
+        adicionar.addEventListener('click', function () {
+          carrinho.adicionar(produto);
+          adicionar.textContent = 'Adicionado ✓';
+          adicionar.classList.add('adicionado');
+          clearTimeout(timerAdicionado);
+          timerAdicionado = setTimeout(function () {
+            adicionar.textContent = 'Adicionar ao carrinho';
+            adicionar.classList.remove('adicionado');
+          }, 1800);
+        });
+        rodape.appendChild(adicionar);
+        info.appendChild(rodape);
+
+        card.appendChild(imagem);
+        card.appendChild(info);
+        return card;
+      }
+
+      function mostrarEstado(mensagem, comBotao) {
+        var estado = criar('div', 'colecao-estado');
+        estado.appendChild(criar('p', '', mensagem));
+        if (comBotao) {
+          var botao = criar('button', 'btn btn-escuro');
+          botao.type = 'button';
+          botao.appendChild(criar('span', '', 'Tentar novamente'));
+          botao.addEventListener('click', carregarProdutos);
+          estado.appendChild(botao);
+        }
+        grid.replaceChildren(estado);
+      }
+
+      function carregarProdutos() {
+        grid.setAttribute('aria-busy', 'true');
+        fetch('/api/public/products', { headers: { Accept: 'application/json' } })
+          .then(function (resposta) {
+            if (!resposta.ok) throw new Error('HTTP ' + resposta.status);
+            return resposta.json();
+          })
+          .then(function (dados) {
+            var produtos = (dados && dados.products) || [];
+            if (!produtos.length) {
+              mostrarEstado('Novas peças em breve.', false);
+              return;
+            }
+            var cards = produtos.map(criarCard);
+            grid.replaceChildren.apply(grid, cards);
+            observarReveal(cards);
+            carrinho.sincronizar(produtos);
+          })
+          .catch(function () {
+            mostrarEstado('Não foi possível carregar a coleção agora.', true);
+          })
+          .then(function () { grid.setAttribute('aria-busy', 'false'); });
+      }
+      /* ---------- Carrinho (salvo neste navegador) + pedido pelo WhatsApp ---------- */
+      var carrinho = (function () {
+        var WHATSAPP_NUMERO = '5561999387837';
+        var CHAVE = 'aura-fios:carrinho:v1';
+        var QTD_MAX = 10;
+
+        var painel = document.getElementById('carrinho');
+        var fundo = document.getElementById('carrinhoFundo');
+        var botaoAbrir = document.getElementById('carrinhoAbrir');
+        var contador = document.getElementById('carrinhoContador');
+        var lista = document.getElementById('carrinhoItens');
+        var totalEl = document.getElementById('carrinhoTotal');
+        var aviso = document.getElementById('carrinhoAviso');
+        var form = document.getElementById('carrinhoForm');
+        var enviado = document.getElementById('carrinhoEnviado');
+        var reabrir = document.getElementById('carrinhoReabrir');
+        var itens = ler();
+        var focoAnterior = null;
+
+        function ler() {
+          try {
+            var dados = JSON.parse(localStorage.getItem(CHAVE) || '[]');
+            if (!Array.isArray(dados)) return [];
+            return dados.filter(function (i) {
+              return i && typeof i.id === 'string' && typeof i.name === 'string' &&
+                Number.isInteger(i.price) && i.price > 0 && Number.isInteger(i.qty) && i.qty > 0;
+            }).map(function (i) {
+              return { id: i.id, name: i.name, price: i.price, image: typeof i.image === 'string' ? i.image : null, qty: Math.min(i.qty, QTD_MAX) };
+            });
+          } catch (e) { return []; }
+        }
+
+        function salvar() {
+          try { localStorage.setItem(CHAVE, JSON.stringify(itens)); } catch (e) { /* modo privado */ }
+        }
+
+        function quantidadeTotal() {
+          return itens.reduce(function (s, i) { return s + i.qty; }, 0);
+        }
+
+        function valorTotal() {
+          return itens.reduce(function (s, i) { return s + i.price * i.qty; }, 0);
+        }
+
+        function atualizarContador(pulsar) {
+          var qtd = quantidadeTotal();
+          contador.textContent = qtd > 99 ? '99+' : String(qtd);
+          contador.classList.toggle('visivel', qtd > 0);
+          botaoAbrir.setAttribute('aria-label', qtd
+            ? 'Abrir carrinho (' + qtd + (qtd === 1 ? ' peça)' : ' peças)')
+            : 'Abrir carrinho (vazio)');
+          if (pulsar && qtd > 0) {
+            contador.classList.remove('pulsar');
+            void contador.offsetWidth; // reinicia a animação
+            contador.classList.add('pulsar');
+          }
+        }
+
+        function botaoQtd(rotulo, icone, desabilitado, acao, id, tipo) {
+          var b = criar('button');
+          b.type = 'button';
+          b.dataset.id = id;
+          b.dataset.acao = tipo;
+          b.setAttribute('aria-label', rotulo);
+          b.disabled = desabilitado;
+          var i = criar('i', icone);
+          i.setAttribute('aria-hidden', 'true');
+          b.appendChild(i);
+          b.addEventListener('click', acao);
+          return b;
+        }
+
+        function desenhar() {
+          painel.dataset.vazio = String(itens.length === 0);
+          lista.replaceChildren.apply(lista, itens.map(function (item) {
+            var li = criar('li', 'carrinho-item');
+
+            var imagem = criar('div', 'carrinho-item-imagem');
+            if (item.image) {
+              var img = criar('img');
+              img.src = item.image;
+              img.alt = '';
+              img.loading = 'lazy';
+              img.addEventListener('error', function () { img.remove(); });
+              imagem.appendChild(img);
+            }
+
+            var info = criar('div', 'carrinho-item-info');
+            var linha = criar('div', 'carrinho-item-linha');
+            linha.appendChild(criar('h3', 'carrinho-item-nome titulo-serif', item.name));
+            linha.appendChild(criar('span', 'carrinho-item-subtotal', formatoBRL.format(item.price * item.qty / 100)));
+            info.appendChild(linha);
+            if (item.qty > 1) info.appendChild(criar('span', 'carrinho-item-unitario', formatoBRL.format(item.price / 100) + ' cada'));
+
+            var acoes = criar('div', 'carrinho-item-acoes');
+            var qtd = criar('div', 'quantidade');
+            qtd.setAttribute('role', 'group');
+            qtd.setAttribute('aria-label', 'Quantidade de ' + item.name);
+            qtd.appendChild(botaoQtd('Diminuir quantidade', 'fa-solid fa-minus', item.qty <= 1, function () { alterar(item.id, -1); }, item.id, 'menos'));
+            var valor = criar('output', '', String(item.qty));
+            valor.setAttribute('aria-live', 'polite');
+            qtd.appendChild(valor);
+            qtd.appendChild(botaoQtd('Aumentar quantidade', 'fa-solid fa-plus', item.qty >= QTD_MAX, function () { alterar(item.id, 1); }, item.id, 'mais'));
+            acoes.appendChild(qtd);
+
+            var remover = criar('button', 'carrinho-remover', 'Remover');
+            remover.type = 'button';
+            remover.setAttribute('aria-label', 'Remover ' + item.name + ' do carrinho');
+            remover.addEventListener('click', function () { removerItem(item.id); });
+            acoes.appendChild(remover);
+            info.appendChild(acoes);
+
+            li.appendChild(imagem);
+            li.appendChild(info);
+            return li;
+          }));
+          totalEl.textContent = formatoBRL.format(valorTotal() / 100);
+        }
+
+        function mudou(pulsar) {
+          salvar();
+          desenhar();
+          atualizarContador(pulsar);
+          enviado.hidden = true;
+        }
+
+        function adicionar(produto) {
+          var existente = itens.find(function (i) { return i.id === produto.id; });
+          if (existente) existente.qty = Math.min(existente.qty + 1, QTD_MAX);
+          else itens.push({ id: produto.id, name: produto.name, price: produto.price, image: produto.image || null, qty: 1 });
+          aviso.hidden = true;
+          mudou(true);
+        }
+
+        function alterar(id, delta) {
+          var item = itens.find(function (i) { return i.id === id; });
+          if (!item) return;
+          item.qty = Math.max(1, Math.min(QTD_MAX, item.qty + delta));
+          mudou(false);
+          // A lista é redesenhada: devolve o foco ao mesmo botão (ou ao vizinho, se ficou desabilitado).
+          var seletor = function (acao) { return '[data-id="' + id + '"][data-acao="' + acao + '"]'; };
+          var alvo = lista.querySelector(seletor(delta > 0 ? 'mais' : 'menos'));
+          if (alvo && alvo.disabled) alvo = lista.querySelector(seletor(delta > 0 ? 'menos' : 'mais'));
+          if (alvo) alvo.focus();
+        }
+
+        function removerItem(id) {
+          itens = itens.filter(function (i) { return i.id !== id; });
+          mudou(false);
+          if (!itens.length) document.getElementById('carrinhoExplorar').focus();
+        }
+
+        /** Atualiza nome/preço/foto com os dados atuais do banco e remove peças indisponíveis. */
+        function sincronizar(produtos) {
+          var mapa = {};
+          produtos.forEach(function (p) { mapa[p.id] = p; });
+          var removidos = [];
+          var precoMudou = false;
+          itens = itens.filter(function (item) {
+            var p = mapa[item.id];
+            if (!p) { removidos.push(item.name); return false; }
+            if (p.price !== item.price) precoMudou = true;
+            item.name = p.name;
+            item.price = p.price;
+            item.image = p.image || null;
+            return true;
+          });
+          var mensagens = [];
+          if (removidos.length) mensagens.push((removidos.length === 1 ? removidos[0] + ' não está mais disponível e saiu' : removidos.join(', ') + ' não estão mais disponíveis e saíram') + ' do seu carrinho.');
+          if (precoMudou) mensagens.push('Alguns preços foram atualizados.');
+          aviso.textContent = mensagens.join(' ');
+          aviso.hidden = !mensagens.length;
+          salvar();
+          desenhar();
+          atualizarContador(false);
+        }
+
+        function montarMensagem() {
+          var nome = form.nome.value.trim().replace(/\s+/g, ' ');
+          var obs = form.observacoes.value.trim();
+          var linhas = ['Olá! Vim pelo site da Aura Fios e gostaria de fazer um pedido:', ''];
+          itens.forEach(function (i) {
+            linhas.push('• ' + i.qty + 'x ' + i.name + ' — ' + formatoBRL.format(i.price / 100) +
+              (i.qty > 1 ? ' cada (' + formatoBRL.format(i.price * i.qty / 100) + ')' : ''));
+          });
+          linhas.push('', '*Total: ' + formatoBRL.format(valorTotal() / 100) + '*');
+          if (nome || obs) linhas.push('');
+          if (nome) linhas.push('Nome: ' + nome);
+          if (obs) linhas.push('Observações: ' + obs);
+          return linhas.join('\n').replace(/ /g, ' ');
+        }
+
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (!itens.length) return;
+          var url = 'https://wa.me/' + WHATSAPP_NUMERO + '?text=' + encodeURIComponent(montarMensagem());
+          reabrir.href = url;
+          enviado.hidden = false;
+          var janela = window.open(url, '_blank');
+          if (janela) janela.opener = null;
+          else window.location.href = url; // pop-up bloqueado: abre na mesma aba
+        });
+
+        document.getElementById('carrinhoLimpar').addEventListener('click', function () {
+          itens = [];
+          form.reset();
+          mudou(false);
+          aviso.hidden = true;
+          document.getElementById('carrinhoExplorar').focus();
+        });
+
+        function abrir() {
+          focoAnterior = document.activeElement;
+          desenhar();
+          painel.classList.add('aberto');
+          fundo.classList.add('aberto');
+          painel.setAttribute('aria-hidden', 'false');
+          botaoAbrir.setAttribute('aria-expanded', 'true');
+          document.body.style.overflow = 'hidden';
+          setTimeout(function () { document.getElementById('carrinhoFechar').focus(); }, 60);
+        }
+
+        function fechar() {
+          if (!painel.classList.contains('aberto')) return;
+          painel.classList.remove('aberto');
+          fundo.classList.remove('aberto');
+          painel.setAttribute('aria-hidden', 'true');
+          botaoAbrir.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+          if (focoAnterior && focoAnterior.focus) focoAnterior.focus();
+        }
+
+        botaoAbrir.addEventListener('click', abrir);
+        fundo.addEventListener('click', fechar);
+        document.getElementById('carrinhoFechar').addEventListener('click', fechar);
+        document.getElementById('carrinhoExplorar').addEventListener('click', function () { fechar(); });
+        document.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') fechar();
+          // Mantém o foco dentro do carrinho enquanto ele está aberto.
+          if (e.key === 'Tab' && painel.classList.contains('aberto')) {
+            var focaveis = [].filter.call(painel.querySelectorAll('button, a[href], input, textarea'), function (el) {
+              return !el.disabled && el.offsetParent !== null;
+            });
+            if (!focaveis.length) return;
+            var primeiro = focaveis[0];
+            var ultimo = focaveis[focaveis.length - 1];
+            if (e.shiftKey && document.activeElement === primeiro) { e.preventDefault(); ultimo.focus(); }
+            else if (!e.shiftKey && document.activeElement === ultimo) { e.preventDefault(); primeiro.focus(); }
+          }
+        });
+        // Mantém o carrinho igual entre abas abertas do site.
+        window.addEventListener('storage', function (e) {
+          if (e.key === CHAVE) { itens = ler(); desenhar(); atualizarContador(false); }
+        });
+
+        desenhar();
+        atualizarContador(false);
+        return { adicionar: adicionar, sincronizar: sincronizar, abrir: abrir };
+      })();
+
+      if (grid) carregarProdutos();
 
       /* ---------- Fechar menu mobile ao redimensionar para desktop ---------- */
       window.addEventListener('resize', function () {
