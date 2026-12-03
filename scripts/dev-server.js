@@ -9,7 +9,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 if (existsSync(join(ROOT, '.env')) && !process.env.AURA_SKIP_DOTENV) process.loadEnvFile(join(ROOT, '.env'));
-
+console.log(process.env)
 const config = JSON.parse(readFileSync(join(ROOT, 'vercel.json'), 'utf8'));
 const { default: apiHandler } = await import(pathToFileURL(join(ROOT, 'api', 'index.js')).href);
 
