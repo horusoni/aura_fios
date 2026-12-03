@@ -6,7 +6,7 @@ import { requireAdmin, assertCsrf } from '../lib/auth.js';
 import { hit } from '../lib/ratelimit.js';
 import { ROUTES, ADMIN_WRITE_LIMIT } from '../lib/routes.js';
 
-
+console.log(process.env)
 const compiled = ROUTES.map((r) => {
   const names = [];
   const pattern = r.path.split('/').map((seg) => {
